@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Budget Planner</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #E6E6FA, #D8BFD8);
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #6A5ACD;
+    }
+
+    .balance {
+      font-size: 20px;
+      margin: 10px 0;
+      text-align: center;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #9370DB;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #7B68EE;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px;
+      background: #f3f0ff;
+      margin-top: 6px;
+      border-radius: 6px;
+    }
+
+    .delete {
+      background: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Budget Planner</h2>
+
+  <div class="balance">
+    Balance: ₹<span id="balance">0</span>
+  </div>
+
+  <input type="text" id="desc" placeholder="Enter description">
+  <input type="number" id="amount" placeholder="Enter amount">
+
+  <select id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+
+  <button onclick="addTransaction()">Add Transaction</button>
+
+  <ul id="list"></ul>
+</div>
+
+<script>
+  let balance = 0;
+
+  function addTransaction() {
+    let desc = document.getElementById("desc").value;
+    let amount = parseFloat(document.getElementById("amount").value);
+    let type = document.getElementById("type").value;
+
+    if (!desc || isNaN(amount)) {
+      alert("Please enter valid data");
+      return;
+    }
+
+    if (type === "income") {
+      balance += amount;
+    } else {
+      balance -= amount;
+    }
+
+    document.getElementById("balance").innerText = balance;
+
+    let li = document.createElement("li");
+    li.innerHTML = `
+      ${desc} - ₹${amount}
+      <button class="delete" onclick="removeItem(this, ${type === "income" ? amount : -amount})">X</button>
+    `;
+
+    document.getElementById("list").appendChild(li);
+
+    document.getElementById("desc").value = "";
+    document.getElementById("amount").value = "";
+  }
+
+  function removeItem(btn, value) {
+    balance -= value;
+    document.getElementById("balance").innerText = balance;
+    btn.parentElement.remove();
+  }
+</script>
+
+</body>
+</html>
